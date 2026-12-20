@@ -73,6 +73,8 @@ h2.display{font-size:clamp(30px,5vw,46px);margin:10px 0 16px}
 .ba img{width:100%;height:100%;object-fit:cover}
 .ba figcaption{position:absolute;left:10px;bottom:10px;background:var(--ink);color:#fff;font:800 13px Inter,sans-serif;letter-spacing:.1em;padding:6px 10px;border-radius:8px}
 .ba figcaption.after{background:var(--accent)}
+.ba.three{grid-template-columns:1fr 1fr 1fr;gap:8px}
+.ba.three figcaption{left:6px;right:6px;bottom:6px;font-size:10px;letter-spacing:.04em;padding:5px 6px;text-align:center}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
 .stat b{display:block;font:800 26px "Bricolage Grotesque",Inter,sans-serif;color:var(--accent);line-height:1.1}
@@ -261,9 +263,10 @@ body.preview .sticky-cta{bottom:84px}
 <section id="about">
   <div class="wrap about">
     <div>
-      <div class="ba">
-        <figure><img src="img/me-before.jpg" alt="Coach before" loading="lazy"><figcaption data-t="before"></figcaption></figure>
-        <figure><img src="img/me-after.jpg" alt="Coach after" loading="lazy"><figcaption class="after" data-t="after"></figcaption></figure>
+      <div class="ba three">
+        <figure><img src="img/me-heavy.jpg" alt="Coach at her heaviest" loading="lazy"><figcaption data-t="baHeavy"></figcaption></figure>
+        <figure><img src="img/me-before.jpg" alt="Coach when too skinny" loading="lazy"><figcaption data-t="baSkinny"></figcaption></figure>
+        <figure><img src="img/me-after.jpg" alt="Coach now, lean and strong" loading="lazy"><figcaption class="after" data-t="baNow"></figcaption></figure>
       </div>
       <div class="stats" id="stats"></div>
     </div>
@@ -392,7 +395,7 @@ const TEXT = {
     resP:"Results from clients of the <b>#WeDoTransformations</b> coaching team, the system I coach with. Men and women, all ages, every background.",
     resNote:"Results shown are from the WDT coaching team. Results are not typical; individual results vary and depend on consistency.",
     resMore:n=>`See ${n} more results`, resAlt:"Client before and after result",
-    aboutEyebrow:"My story", before:"BEFORE", after:"AFTER", faqH:"Frequently asked questions",
+    aboutEyebrow:"My story", before:"BEFORE", after:"AFTER", baHeavy:"HEAVIEST", baSkinny:"TOO SKINNY", baNow:"NOW", faqH:"Frequently asked questions",
     faq:[
       ["Is it free?","The assessment is free. The one-on-one consultation call is normally RM150, but your first consultation is RM50, and that RM50 is fully deducted from your program if you decide to join. The fee keeps my call slots for people who are serious about making a change."],
       ["What happens on the call?","It's a one-on-one WhatsApp audio call of about 30 minutes. I'll go through your eating habits, your lifestyle and the other factors behind your weight to find the root cause.<br><br>If I believe I can help, I'll walk you through how my program works. If I don't, I'll point you in the right direction. The call is also for me to make sure we're the right fit: I only take on clients I'm confident I can get results for."],
@@ -485,7 +488,7 @@ const TEXT = {
     resP:"Hasil klien pasukan coaching <b>#WeDoTransformations</b>, sistem yang saya gunakan. Lelaki dan wanita, pelbagai umur dan latar belakang.",
     resNote:"Hasil yang ditunjukkan adalah daripada pasukan coaching WDT. Hasil bukan tipikal; berbeza bagi setiap orang dan bergantung pada konsistensi.",
     resMore:n=>`Lihat ${n} lagi hasil`, resAlt:"Hasil sebelum dan selepas klien",
-    aboutEyebrow:"Kisah saya", before:"SEBELUM", after:"SELEPAS", faqH:"Soalan yang kerap ditanya",
+    aboutEyebrow:"Kisah saya", before:"SEBELUM", after:"SELEPAS", baHeavy:"PALING BERAT", baSkinny:"TERLALU KURUS", baNow:"SEKARANG", faqH:"Soalan yang kerap ditanya",
     faq:[
       ["Adakah ia percuma?","Penilaian ini percuma. Panggilan konsultasi 1-dengan-1 biasanya RM150, tetapi konsultasi pertama anda hanya RM50, dan RM50 itu ditolak sepenuhnya daripada yuran program jika anda sertai. Yuran ini memastikan slot panggilan saya untuk mereka yang betul-betul serius mahu berubah."],
       ["Apa yang berlaku dalam panggilan?","Ia panggilan audio WhatsApp 1-dengan-1, lebih kurang 30 minit. Saya akan semak tabiat makan, gaya hidup dan faktor-faktor lain di sebalik berat anda untuk cari punca sebenar.<br><br>Kalau saya yakin saya boleh bantu, saya akan terangkan bagaimana program saya berfungsi. Kalau tidak, saya akan tunjukkan arah yang betul. Panggilan ini juga untuk saya pastikan kita sesuai bekerjasama: saya hanya ambil klien yang saya yakin boleh capai hasil."],
