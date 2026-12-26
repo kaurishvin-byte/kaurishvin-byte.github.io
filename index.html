@@ -357,11 +357,10 @@ const CONFIG = {
     whatsapp: "60125982583",                  // YOUR WhatsApp number for receipts, e.g. "60123456789" (country code, no + or spaces)
     cur: "RM"
   },
-  // people who pick Singapore (+65) on the details screen pay by PayNow instead
+  // people with a Singapore (+65) number transfer to the TNG eWallet instead (account number only, no QR)
   paymentSG: {
-    fee: 50, fullFee: 150, cur: "S$",
-    qr: "img/paynow-sg.png",
-    payName: "YOUR PAYNOW NAME", payNo: "YOUR PAYNOW NUMBER"   // PayNow recipient name and number
+    fee: 30, fullFee: 150, cur: "S$",
+    bank: "Touch 'n Go eWallet (TNG)", accName: "ISHVINDERPAL KAUR AP RASHPAL SINGH", accNo: "131913960683"
   },
   sheetUrl: location.hostname === "localhost" ? "" : "https://script.google.com/macros/s/AKfycbzToAnW3zU2Og4Cba1YVNPH8T3-7q9CObKrXx1GLrogtB35fOUi7zU8F0qPCnx_YUoe6g/exec",   // Google Sheet lead tracker (see README)
   coachPhoto: "img/coach.jpg",
@@ -390,7 +389,7 @@ const TEXT = {
     resMore:n=>`See ${n} more results`, resAlt:"Client before and after result",
     aboutEyebrow:"My story", before:"BEFORE", after:"AFTER", baHeavy:"HEAVIEST", baSkinny:"TOO SKINNY", baNow:"NOW", faqH:"Frequently asked questions",
     faq:[
-      ["Is it free?","The assessment is free. The one-on-one consultation call is normally RM150, but your first consultation is RM50, and that RM50 is fully deducted from your program if you decide to join. The fee keeps my call slots for people who are serious about making a change."],
+      ["Is it free?","The assessment is free. The one-on-one consultation call is normally RM150, but your first consultation is RM50 (Singapore: normally S$150, first consultation S$30), and that fee is fully deducted from your program if you decide to join. The fee keeps my call slots for people who are serious about making a change."],
       ["What happens on the call?","It's a one-on-one WhatsApp audio call of about 30 minutes. I'll go through your eating habits, your lifestyle and the other factors behind your weight to find the root cause.<br><br>If I believe I can help, I'll walk you through how my program works. If I don't, I'll point you in the right direction. The call is also for me to make sure we're the right fit: I only take on clients I'm confident I can get results for."],
       ["How much does the program cost?","It depends on your goal and how much support you need, so I'll recommend the right option for you on the call. There's no obligation to join."],
       ["How fast will I see results?","Most clients lose 1 to 4 kg a month, depending on their starting point and how consistent they are. Many notice more energy and fewer cravings within the first few weeks."],
@@ -431,9 +430,8 @@ const TEXT = {
     otherP:"I'm only taking clients in Malaysia and Singapore at the moment. Message me on WhatsApp and I'll let you know when spots open in your country.",
     otherBtn:"Message me on WhatsApp",
     otherMsg:(n,wa)=>`Hi Coach Ishvin, I did your assessment. I'm outside Malaysia/Singapore, please let me know when spots open.\nName: ${n}\nWhatsApp: ${wa}`,
-    payScanSG:"Scan with your banking app (PayNow QR)",
-    payOrSG:"Or PayNow to",
-    payWhoSG:n=>`Singapore payments are received by <b>${n}</b> on Coach Ishvin's behalf, so that's the name you'll see.`,
+    paySG:a=>`Transfer <b>${a}</b> to my Touch 'n Go (TNG) eWallet using the account number below.`,
+    paySGNo:"TNG account number", paySGName:"Account name", paySGBank:"Bank name",
     slotTzSG:"Singapore time",
     payStep:"Step 1 of 3: Pay the consultation fee",
     payKeep:"<b>Don't close this page.</b> After you pay, screenshot your receipt and upload it below to unlock the calendar. If the page closes, just open the same link again. Your progress is saved on this phone.",
@@ -480,7 +478,7 @@ const TEXT = {
     resMore:n=>`Lihat ${n} lagi hasil`, resAlt:"Hasil sebelum dan selepas klien",
     aboutEyebrow:"Kisah saya", before:"SEBELUM", after:"SELEPAS", baHeavy:"PALING BERAT", baSkinny:"TERLALU KURUS", baNow:"SEKARANG", faqH:"Soalan yang kerap ditanya",
     faq:[
-      ["Adakah ia percuma?","Penilaian ini percuma. Panggilan konsultasi 1-dengan-1 biasanya RM150, tetapi konsultasi pertama anda hanya RM50, dan RM50 itu ditolak sepenuhnya daripada yuran program jika anda sertai. Yuran ini memastikan slot panggilan saya untuk mereka yang betul-betul serius mahu berubah."],
+      ["Adakah ia percuma?","Penilaian ini percuma. Panggilan konsultasi 1-dengan-1 biasanya RM150, tetapi konsultasi pertama anda hanya RM50 (Singapura: biasanya S$150, konsultasi pertama S$30), dan yuran itu ditolak sepenuhnya daripada yuran program jika anda sertai. Yuran ini memastikan slot panggilan saya untuk mereka yang betul-betul serius mahu berubah."],
       ["Apa yang berlaku dalam panggilan?","Ia panggilan audio WhatsApp 1-dengan-1, lebih kurang 30 minit. Saya akan semak tabiat makan, gaya hidup dan faktor-faktor lain di sebalik berat anda untuk cari punca sebenar.<br><br>Kalau saya yakin saya boleh bantu, saya akan terangkan bagaimana program saya berfungsi. Kalau tidak, saya akan tunjukkan arah yang betul. Panggilan ini juga untuk saya pastikan kita sesuai bekerjasama: saya hanya ambil klien yang saya yakin boleh capai hasil."],
       ["Berapa harga program?","Ia bergantung pada matlamat anda dan berapa banyak sokongan yang anda perlukan, jadi saya akan cadangkan pilihan yang sesuai untuk anda dalam panggilan. Tiada paksaan untuk sertai."],
       ["Berapa cepat saya akan nampak hasil?","Kebanyakan klien turun 1 hingga 4 kg sebulan, bergantung pada titik permulaan dan konsistensi mereka. Ramai rasa lebih bertenaga dan kurang mengidam dalam beberapa minggu pertama."],
@@ -521,9 +519,8 @@ const TEXT = {
     otherP:"Saya hanya terima klien di Malaysia dan Singapura buat masa ini. Mesej saya di WhatsApp dan saya akan beritahu bila slot dibuka untuk negara anda.",
     otherBtn:"Mesej saya di WhatsApp",
     otherMsg:(n,wa)=>`Hi Coach Ishvin, saya dah buat penilaian anda. Saya di luar Malaysia/Singapura, tolong beritahu bila slot dibuka.\nNama: ${n}\nWhatsApp: ${wa}`,
-    payScanSG:"Imbas dengan aplikasi bank anda (PayNow QR)",
-    payOrSG:"Atau PayNow ke",
-    payWhoSG:n=>`Bayaran Singapura diterima oleh <b>${n}</b> bagi pihak Coach Ishvin, jadi nama itu yang anda akan nampak.`,
+    paySG:a=>`Pindahkan <b>${a}</b> ke Touch 'n Go (TNG) eWallet saya menggunakan nombor akaun di bawah.`,
+    paySGNo:"Nombor akaun TNG", paySGName:"Nama akaun", paySGBank:"Nama bank",
     slotTzSG:"waktu Singapura",
     payStep:"Langkah 1 daripada 3: Bayar yuran konsultasi",
     payKeep:"<b>Jangan tutup halaman ini.</b> Selepas bayar, screenshot resit anda dan muat naik di bawah untuk buka kalendar. Jika halaman tertutup, buka semula link yang sama. Kemajuan anda disimpan dalam telefon ini.",
@@ -686,8 +683,8 @@ const TIPS = {
    ===================================================== */
 const $ = id => document.getElementById(id);
 const PAY = CONFIG.payment;
-// Singapore numbers pay by PayNow; everyone else (old saved progress included) sees the Malaysian account
-const payFor = () => PAY;   // everyone pays into the Malaysian DuitNow account
+// Singapore numbers pay to the TNG eWallet; everyone else (old saved progress included) sees the Malaysian account
+const payFor = () => lead.cc === "SG" ? Object.assign({ sg:true }, CONFIG.paymentSG) : PAY;
 const tzFor = t => lead.cc === "SG" ? t.slotTzSG : t.slotTz;
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const params = new URLSearchParams(location.search);
@@ -965,9 +962,14 @@ function renderContact(){
   Object.entries(F).forEach(([k,id]) => $(id).value = lead[k] || (k === "cc" ? "MY" : ""));
   const hint = () => $("f-wa").placeholder = { MY:"12-345 6789", SG:"8123 4567", OT:"+44 7700 900123" }[$("f-cc").value];
   $("f-cc").onchange = hint; hint();
+  $("f-wa").addEventListener("input", () => {   // typing or autofilling +65 / +60 picks the country for them
+    const v = $("f-wa").value.replace(/[^\d+]/g,""), to = /^(\+|00)65/.test(v) ? "SG" : /^(\+|00)60/.test(v) ? "MY" : "";
+    if(to && $("f-cc").value !== to){ $("f-cc").value = to; hint(); }
+  });
   $("f-go").onclick = () => {
-    const name = $("f-name").value.trim(), phone = $("f-wa").value.trim(), email = $("f-email").value.trim(), cc = $("f-cc").value;
-    let d = phone.replace(/\D/g,""), wa = "";
+    const name = $("f-name").value.trim(), phone = $("f-wa").value.trim(), email = $("f-email").value.trim(); let cc = $("f-cc").value;
+    let d = phone.replace(/\D/g,"").replace(/^00/,""), wa = "";
+    if(cc === "MY" && /^(65)?[89]\d{7}$/.test(d)) cc = "SG";   // a Singapore mobile typed with +60 still selected
     if(cc === "MY"){ d = d.replace(/^60(?=1)/,"").replace(/^0/,""); if(/^1\d{8,9}$/.test(d)) wa = "+60 " + d; }
     else if(cc === "SG"){ d = d.replace(/^65(?=\d{8}$)/,""); if(/^[3689]\d{7}$/.test(d)) wa = "+65 " + d; }
     else if(d.length >= 8) wa = "+" + d;
@@ -1110,11 +1112,11 @@ function renderResult(){
       <div class="step-h">${t.payStep}</div>
       <div class="pay-keep">${t.payKeep}</div>
       ${PY.sg ? `
-      <img src="${PY.qr}" alt="PayNow QR: ${PY.payName}" class="pay-qr">
-      <p class="small" style="text-align:center">${t.payScanSG}</p>
-      <div class="pay-acc"><span class="small">${t.payOrSG}</span><b>${PY.payName}</b>
-        <div class="pay-no"><span id="acc-no">${PY.payNo}</span><button class="copy" id="copy-acc">${t.payCopy}</button></div></div>
-      <div class="pay-keep">${t.payWhoSG(PY.payName)}</div>` : `
+      <p>${t.paySG(PY.cur + PY.fee)}</p>
+      <div class="pay-acc"><span class="small">${t.paySGNo}</span>
+        <div class="pay-no"><span id="acc-no">${PY.accNo}</span><button class="copy" id="copy-acc">${t.payCopy}</button></div>
+        <span class="small">${t.paySGName}</span><b>${PY.accName}</b>
+        <span class="small">${t.paySGBank}</span><b>${PY.bank}</b></div>` : `
       <img src="${PAY.qr}" alt="DuitNow QR: ${PAY.accName}" class="pay-qr">
       <p class="small" style="text-align:center">${t.payScan}</p>
       <div class="pay-acc"><span class="small">${t.payOr}</span><b>${PAY.bank} · ${PAY.accName}</b>
@@ -1128,7 +1130,7 @@ function renderResult(){
       <button class="btn" id="paid" style="width:100%">${t.upBtn}</button>
       <p class="small up-msg" id="rc-msg" hidden></p>
     </div>`;
-    $("copy-acc").onclick = () => { navigator.clipboard && navigator.clipboard.writeText((PY.sg ? PY.payNo : PAY.accNo).replace(/\s/g,"")); $("copy-acc").textContent = t.payCopied; };
+    $("copy-acc").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(PY.accNo.replace(/\s/g,"")); $("copy-acc").textContent = t.payCopied; };
     $("paid").addEventListener("click", () => { if(!calShown && !$("paid").disabled) $("rc-file").click(); });
     $("rc-file").addEventListener("change", async e => {
       const f = e.target.files && e.target.files[0]; e.target.value = "";
