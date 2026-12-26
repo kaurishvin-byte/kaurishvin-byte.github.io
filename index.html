@@ -357,10 +357,10 @@ const CONFIG = {
     whatsapp: "60125982583",                  // YOUR WhatsApp number for receipts, e.g. "60123456789" (country code, no + or spaces)
     cur: "RM"
   },
-  // people with a Singapore (+65) number transfer to the TNG eWallet instead (account number only, no QR)
+  // people with a Singapore (+65) number transfer to the TNG eWallet instead (mobile number or account number, no QR)
   paymentSG: {
     fee: 30, fullFee: 150, cur: "S$",
-    bank: "Touch 'n Go eWallet (TNG)", accName: "ISHVINDERPAL KAUR AP RASHPAL SINGH", accNo: "131913960683"
+    bank: "Touch 'n Go eWallet (TNG)", accName: "ISHVINDERPAL KAUR AP RASHPAL SINGH", accNo: "131913960683", phone: "+60125982583"   // phone = the mobile number registered with DuitNow for TNG
   },
   sheetUrl: location.hostname === "localhost" ? "" : "https://script.google.com/macros/s/AKfycbzToAnW3zU2Og4Cba1YVNPH8T3-7q9CObKrXx1GLrogtB35fOUi7zU8F0qPCnx_YUoe6g/exec",   // Google Sheet lead tracker (see README)
   coachPhoto: "img/coach.jpg",
@@ -430,7 +430,8 @@ const TEXT = {
     otherP:"I'm only taking clients in Malaysia and Singapore at the moment. Message me on WhatsApp and I'll let you know when spots open in your country.",
     otherBtn:"Message me on WhatsApp",
     otherMsg:(n,wa)=>`Hi Coach Ishvin, I did your assessment. I'm outside Malaysia/Singapore, please let me know when spots open.\nName: ${n}\nWhatsApp: ${wa}`,
-    paySG:a=>`Transfer <b>${a}</b> to my Touch 'n Go (TNG) eWallet using the account number below.`,
+    paySG:a=>`Transfer <b>${a}</b> to my Touch 'n Go (TNG) eWallet, using either my mobile number or my account number.`,
+    paySGPhone:"Mobile number (PayNow to DuitNow)", paySGOr:"or",
     paySGNo:"TNG account number", paySGName:"Account name", paySGBank:"Bank name",
     slotTzSG:"Singapore time",
     payStep:"Step 1 of 3: Pay the consultation fee",
@@ -519,7 +520,8 @@ const TEXT = {
     otherP:"Saya hanya terima klien di Malaysia dan Singapura buat masa ini. Mesej saya di WhatsApp dan saya akan beritahu bila slot dibuka untuk negara anda.",
     otherBtn:"Mesej saya di WhatsApp",
     otherMsg:(n,wa)=>`Hi Coach Ishvin, saya dah buat penilaian anda. Saya di luar Malaysia/Singapura, tolong beritahu bila slot dibuka.\nNama: ${n}\nWhatsApp: ${wa}`,
-    paySG:a=>`Pindahkan <b>${a}</b> ke Touch 'n Go (TNG) eWallet saya menggunakan nombor akaun di bawah.`,
+    paySG:a=>`Pindahkan <b>${a}</b> ke Touch 'n Go (TNG) eWallet saya, guna nombor telefon atau nombor akaun saya.`,
+    paySGPhone:"Nombor telefon (PayNow ke DuitNow)", paySGOr:"atau",
     paySGNo:"Nombor akaun TNG", paySGName:"Nama akaun", paySGBank:"Nama bank",
     slotTzSG:"waktu Singapura",
     payStep:"Langkah 1 daripada 3: Bayar yuran konsultasi",
@@ -1113,6 +1115,9 @@ function renderResult(){
       <div class="pay-keep">${t.payKeep}</div>
       ${PY.sg ? `
       <p>${t.paySG(PY.cur + PY.fee)}</p>
+      <div class="pay-acc"><span class="small">${t.paySGPhone}</span>
+        <div class="pay-no"><span id="tng-phone">${PY.phone}</span><button class="copy" id="copy-phone">${t.payCopy}</button></div></div>
+      <p class="small" style="text-align:center">${t.paySGOr}</p>
       <div class="pay-acc"><span class="small">${t.paySGNo}</span>
         <div class="pay-no"><span id="acc-no">${PY.accNo}</span><button class="copy" id="copy-acc">${t.payCopy}</button></div>
         <span class="small">${t.paySGName}</span><b>${PY.accName}</b>
@@ -1130,7 +1135,8 @@ function renderResult(){
       <button class="btn" id="paid" style="width:100%">${t.upBtn}</button>
       <p class="small up-msg" id="rc-msg" hidden></p>
     </div>`;
-    $("copy-acc").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(PY.accNo.replace(/\s/g,"")); $("copy-acc").textContent = t.payCopied; };
+    const copyBtn = (id, v) => { const b = $(id); if(b) b.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(v.replace(/\s/g,"")); b.textContent = t.payCopied; }; };
+    copyBtn("copy-acc", PY.accNo); copyBtn("copy-phone", PY.phone || "");
     $("paid").addEventListener("click", () => { if(!calShown && !$("paid").disabled) $("rc-file").click(); });
     $("rc-file").addEventListener("change", async e => {
       const f = e.target.files && e.target.files[0]; e.target.value = "";
